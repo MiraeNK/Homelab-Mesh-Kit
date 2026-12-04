@@ -40,13 +40,13 @@ Anda membutuhkan **2 hal dari Admin** (dibuat lewat tombol **+ Buat Invite** di 
 
 **Ubuntu / Debian / Raspberry Pi:**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/<GITHUB_USER>/homelab-mesh-kit/main/install.sh \
+curl -fsSL https://raw.githubusercontent.com/MiraeNK/Homelab-Mesh-Kit/main/install.sh \
   | sudo bash -s -- --hub https://<TAILNET-HUB>:9443 --invite <INVITE_TOKEN>
 ```
 
 **Windows PC / Laptop (PowerShell Run as Administrator):**
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/<GITHUB_USER>/homelab-mesh-kit/main/install.ps1))) `
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/MiraeNK/Homelab-Mesh-Kit/main/install.ps1))) `
   -Hub "https://<TAILNET-HUB>:9443" `
   -Invite "<INVITE_TOKEN>"
 ```
@@ -60,8 +60,8 @@ Setelah perintah dijalankan, terminal akan menunggu sampai Admin mengklik **Appr
 Prasyarat: Ubuntu/Debian/Raspberry Pi dengan **Docker** (`docker compose`) dan **Tailscale**.
 
 ```bash
-git clone https://github.com/<GITHUB_USER>/homelab-mesh-kit.git
-cd homelab-mesh-kit
+git clone https://github.com/MiraeNK/Homelab-Mesh-Kit.git
+cd Homelab-Mesh-Kit
 sudo ./install.sh --init-hub --domain example.com --email admin@example.com
 ```
 
