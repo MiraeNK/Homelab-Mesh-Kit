@@ -1,0 +1,11 @@
+.env
+control-center/.env
+control-center/data/
+control-center/repo-public/
+control-center/services.json
+node-tools/dist/
+__pycache__/
+*.pyc
+*.db
+*.pem
+*.key

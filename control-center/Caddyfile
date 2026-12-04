@@ -1,0 +1,31 @@
+{
+    admin off
+    auto_https off
+}
+
+http://:9000 {
+    bind 127.0.0.1
+
+    # Webmail & System Mail Hub — strictly protected behind Control Center Admin Auth
+    handle /mail* {
+        forward_auth 127.0.0.1:9001 {
+            uri /api/auth-check
+        }
+        reverse_proxy 127.0.0.1:9025
+    }
+
+    # Public-safe generic node installer files (zero secrets)
+    handle_path /repo/* {
+        root * /srv/repo
+        file_server browse
+    }
+
+    handle /repo {
+        redir /repo/ permanent
+    }
+
+    # Control Center UI + Enrollment API
+    handle {
+        reverse_proxy 127.0.0.1:9001
+    }
+}

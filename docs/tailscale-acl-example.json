@@ -1,0 +1,28 @@
+{
+  "//": "Zero-Trust Tailscale ACL Template — salin ke Tailscale Admin Console -> Access Controls",
+  "tagOwners": {
+    "tag:hub": ["autogroup:admin"],
+    "tag:worker": ["autogroup:admin"],
+    "tag:friend": ["autogroup:admin"]
+  },
+  "acls": [
+    {
+      "//": "Admin penuh akses ke seluruh node & layanan pribadi",
+      "action": "accept",
+      "src": ["autogroup:admin"],
+      "dst": ["*:*"]
+    },
+    {
+      "//": "Worker pribadi hanya boleh mengirim enrollment/heartbeat (:9443) & alert SMTP (:2525) ke Hub",
+      "action": "accept",
+      "src": ["tag:worker"],
+      "dst": ["tag:hub:9443", "tag:hub:2525"]
+    },
+    {
+      "//": "Node teman (tag:friend) HANYA boleh menjangkau API Enrollment (:9443) — DILARANG ke SSH (:22), noVNC, WebDAV, Beszel",
+      "action": "accept",
+      "src": ["tag:friend"],
+      "dst": ["tag:hub:9443"]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Example Web App",
+    "url": "http://127.0.0.1:8080",
+    "public": "https://app.example.com",
+    "scope": "Public (CF Tunnel)"
+  },
+  {
+    "name": "System Mail Hub",
+    "url": "http://127.0.0.1:9025/mail/",
+    "public": "https://your-node.your-tailnet.ts.net:9443/mail/",
+    "scope": "Admin Only"
+  },
+  {
+    "name": "Beszel Node Metrics",
+    "url": "http://127.0.0.1:9090",
+    "public": "https://your-node.your-tailnet.ts.net:9444",
+    "scope": "Tailnet Only"
+  }
+]

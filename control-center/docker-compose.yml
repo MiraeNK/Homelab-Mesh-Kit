@@ -1,0 +1,66 @@
+services:
+  homelab-mail:
+    image: axllent/mailpit:latest
+    container_name: homelab-mail
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9025:8025"
+      - "127.0.0.1:2525:1025"
+    volumes:
+      - ./data/mailpit:/data
+    environment:
+      TZ: ${TZ:-Asia/Jakarta}
+      MP_DATABASE: /data/mailpit.db
+      MP_MAX_MESSAGES: "5000"
+      MP_WEBROOT: /mail
+      MP_SMTP_AUTH_ACCEPT_ANY: "true"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "true"
+      MP_SMTP_RELAY_HOST: ${MP_SMTP_RELAY_HOST:-}
+      MP_SMTP_RELAY_PORT: ${MP_SMTP_RELAY_PORT:-587}
+      MP_SMTP_RELAY_STARTTLS: ${MP_SMTP_RELAY_STARTTLS:-true}
+      MP_SMTP_RELAY_AUTH: ${MP_SMTP_RELAY_AUTH:-plain}
+      MP_SMTP_RELAY_USERNAME: ${MP_SMTP_RELAY_USERNAME:-}
+      MP_SMTP_RELAY_PASSWORD: ${MP_SMTP_RELAY_PASSWORD:-}
+      MP_SMTP_RELAY_ALL: ${MP_SMTP_RELAY_ALL:-false}
+    mem_limit: 128m
+
+  homelab-beszel:
+    image: henrygd/beszel:latest
+    container_name: homelab-beszel
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9090:8090"
+    volumes:
+      - ./data/beszel:/beszel_data
+    environment:
+      TZ: ${TZ:-Asia/Jakarta}
+    mem_limit: 192m
+
+  homelab-dashboard:
+    build: ./dashboard
+    container_name: homelab-dashboard
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - .env
+    volumes:
+      - ./data/control:/app/data
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /var/run/tailscale/tailscaled.sock:/var/run/tailscale/tailscaled.sock:ro
+      - /sys/class/thermal:/sys/class/thermal:ro
+    depends_on:
+      - homelab-mail
+    mem_limit: 192m
+
+  homelab-gateway:
+    image: caddy:2-alpine
+    container_name: homelab-gateway
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./repo-public:/srv/repo:ro
+    depends_on:
+      - homelab-dashboard
+      - homelab-mail
+    mem_limit: 96m

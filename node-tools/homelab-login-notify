@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Non-blocking PAM SSH login notifier for HomeLAB Mesh nodes.
+# Always exits 0 so SSH login is NEVER blocked even if Mail Hub is offline.
+set +e
+
+[ "${PAM_TYPE:-}" = "open_session" ] || exit 0
+[ -x /usr/local/bin/homelab-sendmail ] || exit 0
+
+HOST="$(hostname -f 2>/dev/null || hostname)"
+NOW="$(date '+%Y-%m-%d %H:%M:%S %Z')"
+USER_NAME="${PAM_USER:-unknown}"
+RHOST="${PAM_RHOST:-local}"
+SVC="${PAM_SERVICE:-sshd}"
+
+BODY="Terdeteksi login SSH berhasil pada node mesh HomeLAB.
+
+Node      : ${HOST}
+User      : ${USER_NAME}
+Source IP : ${RHOST}
+Service   : ${SVC}
+Waktu     : ${NOW}
+"
+
+( /usr/local/bin/homelab-sendmail \
+    --subject "[SSH Login] ${USER_NAME}@${HOST} dari ${RHOST}" \
+    --body "${BODY}" >/dev/null 2>&1 ) &
+
+exit 0
